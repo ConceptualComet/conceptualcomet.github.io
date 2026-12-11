@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/amplitudejs@5.3.2/dist/amplitude.min.js"></script>
+    <script src="/js/scripts.js"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount:wght@100..900&family=Caveat:wght@400..700&family=Kolker+Brush&display=swap" rel="stylesheet">
+<!--    <link rel="alternate" type="application/rss+xml" title="Conceptual Comet RSS" href="/feed.xml"> -->
+    <title>The Perihelion Papers of a Conceptual Comet</title>
+</head>
+<body>
+<a href="#main-content" class="sr-only sr-only--focusable">Skip to main content</a>
+<h1 class="sr-only">The Perihelion Papers of a Conceptual Comet</h1>
+<div class="mobile-banner">
+  This website is best viewed on a desktop computer.
+</div>
+
+<!-- Control buttons -->
+<div class="music-player" id="music-player">
+  <button class="player-btn sfx-toggle bitcount-slant" onclick="toggleSFX()" aria-pressed="true" aria-label="Toggle sound effects">SFX</button>
+  <button class="player-btn anim-toggle bitcount-slant" onclick="toggleAnimations()" aria-pressed="true" aria-label="Toggle visual effects">VFX</button>
+  <button class="player-btn amplitude-play-pause bitcount-slant">♫ PLAY</button>
+</div>
+
+<!-- Space background -->
+<div class="parallax-bg">
+  <!-- Tiles -->
+  <div class="parallax-layer nebula"></div>
+  <div class="parallax-layer stars"></div>
+  
+  <!-- Planets -->
+  <div class="space-object planet-big" style="top: 20%; animation-duration: 200s; animation-delay: -33s;"></div>
+  <div class="space-object planet-small" style="top: 60%; animation-duration: 150s; animation-delay: -85s;"></div>
+  <div class="space-object planet-small" style="top: 90%; animation-duration: 100s; animation-delay: -11s;"></div>
+  
+  <!-- Asteroids -->
+  <div class="space-object asteroid-1" style="top: 15%; animation-duration: 300s; animation-delay: -122s;"></div>
+  <div class="space-object asteroid-2" style="top: 45%; animation-duration: 120s; animation-delay: -54s;"></div>
+  <div class="space-object asteroid-1" style="top: 75%; animation-duration: 110s; animation-delay: -92s;"></div>
+  <div class="space-object asteroid-1" style="top: 30%; animation-duration: 230s; animation-delay: -45s;"></div>
+  <div class="space-object asteroid-2" style="top: 40%; animation-duration: 270s; animation-delay: -63s;"></div>
+  <div class="space-object asteroid-1" style="top: 50%; animation-duration: 100s; animation-delay: -21s;"></div>
+  <div class="space-object asteroid-2" style="top: 70%; animation-duration: 130s; animation-delay: -73s;"></div>
+  <div class="space-object asteroid-3" style="top: 10%; animation-duration: 190s; animation-delay: -151s;"></div>
+  <div class="space-object asteroid-3" style="top: 80%; animation-duration: 280s; animation-delay: -106s;"></div>
+</div>
+
+
+<!-- Folder backgrounds -->
+<div class="page-layer folder" data-layer="colophon"> </div>  
+<div class="page-layer monitor-sticker" data-layer="colophon"> </div>
+<div class="page-layer scrap" data-layer="curriculum"> </div>
+<div class="page-layer curriculum" data-layer="curriculum"> </div>
+<div class="page-layer busts" data-layer="curriculum"> </div>
+<div class="page-layer workshop" data-layer="workshop"> </div>
+<div class="page-layer bookpress" data-layer="workshop"> </div>
+<div class="page-layer express-yourself" data-layer="workshop"> </div>
+<div class="page-layer bloghome" data-layer="blog"> </div>
+<div class="page-layer perihelion" data-layer="splash"> </div>
+<div class="page-layer gemini-patch" data-layer="splash"> </div>
+<div class="page-layer splash" data-layer="splash"> </div>
+<div class="page-layer astronaut-orbit">
+  <div class="page-layer astronaut-sticker"></div>
+</div>
+<div class="page-layer about" data-layer="about"> </div> 
+<div class="page-layer earthrise" data-layer="earthrise"> </div>
+<div class="page-layer contact" data-layer="contact"> </div> 
+<div class="page-layer now" data-layer="now"> </div>
+<div class="page-layer sunita" data-layer="sunita"> </div>
+<div class="page-layer be-kind" data-layer="sunita"> </div>
+
+
+
+<!-- Star Navigation -->
+<button type="button" class="star-nav blog-star" onclick="revealLayer('blog')" aria-label="Open Blog section">
+  <span class="star-label bitcount-slant">Blog</span>
+</button>
+<button type="button" class="star-nav workshop-star" onclick="revealLayer('workshop')" aria-label="Open Workshop section">
+  <span class="star-label bitcount-slant">Workshop</span>
+</button>
+<button type="button" class="star-nav curriculum-star" onclick="revealLayer('curriculum')" aria-label="Open Curriculum section">
+  <span class="star-label bitcount-slant">Curriculum</span>
+</button>
+<button type="button" class="star-nav now-star" onclick="revealLayer('now')" aria-label="Open Now section">
+  <span class="star-label bitcount-slant">Now</span>
+</button>
+<button type="button" class="star-nav about-star" onclick="revealLayer('about')" aria-label="Open About section">
+  <span class="star-label bitcount-slant">About</span>
+</button>
+<button type="button" class="star-nav contact-star" onclick="revealLayer('contact')" aria-label="Open Contact section">
+  <span class="star-label bitcount-slant">Contact</span>
+</button>
+<button type="button" class="star-nav colophon-star" onclick="revealLayer('colophon')" aria-label="Open Colophon section">
+  <span class="star-label bitcount-slant">Colophon</span>
+</button>
+<button type="button" class="star-nav reset-star" onclick="resetJournal()" aria-label="Reset to home view">
+  <span class="star-label bitcount-slant">Reset</span>
+</button>
+
+
+    
+<!-- Content -->
+    
+<div class="content-container" id="main-content" tabindex="-1">
+
+  <!-- BLOG -->  
+  <div class="page-content blog-content" id="blog-content">
+    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <h2 class="section-header style="margin: 0;">Blog</h2>
+<!--        <a href="/feed.xml"><small>RSS Feed</small></a> -->  
+    </div>
+    <hr>
+
+     <article id="2026-09-22-1346">
+      <time datetime="2026-09-22T13:46:00">September 22, 2026 01:46pm</time>
+      <p>I haven't been good about keeping up with this blog, have I? I think the problem is now that I've stopped using social media, I've slowly lost my urge to 'speak into the void' of the internet. I'm ok with keeping my personal life entirely offline. But I still want a place online where I can share things I find interesting, so I'm considering turning this part of my site into a digital garden. Stay tuned.</p>
+    </article>
+
+    <article id="2026-04-29-0950">
+      <time datetime="2026-04-29T09:50:00">April 29, 2026 09:50am</time>
+      <p>A year ago, I moved from the big city to a small town with an independently-owned general store, a historical society museum, and tons of farms with cute little roadside farm stands. There are seasonal festivals throughout the year. I bought an old house on an overgrown piece of land and I'm now learning to garden and forage for food and do forest magic.</p>
+      <p>Really living my best Stardew Valley life out here.</p>
+    </article>
+      
+      
+    <article id="2026-04-23-0952">
+      <time datetime="2026-04-23T09:52:00">April 23, 2026 09:52am</time>
+      <p>After being a bit freaked out about Claude Mythos Preview, <a href="https://blog.mozilla.org/en/firefox/ai-security-zero-day-vulnerabilities/">this was a somewhat reassuring read.</a></p>
+      <p>Unrelated, but if you ever have a chance to hear a pipe organ be played entirely manually under the light of a setting sun and some candles, do take it.</p>
+    </article>
+      
+    <article id="2026-04-20-1010">
+      <time datetime="2026-04-20T10:10:00">April 20, 2026 10:10am</time>
+      <p>I feel everything coalescing around secular punk witchery. Seems like the perfect time for it.</p>
+    </article>
+
+    <article id="2026-04-10-1032">
+      <time datetime="2026-04-10T10:32:00">April 10, 2026 10:32am</time>
+      <p>Pro tip for stopping doomscrolling (that actually works): Set up parental controls on your own devices, but either have someone else set the pin/password or close your eyes and mash buttons randomly.</p>
+      <p>That's it. That's all you have to do. It works on all devices, you don't need any special apps or whatever, and resetting a pin you don't know is enough of a pain that you'll only do it when you really need to.</p>
+      <p>IDK why more people don't just try this.</p>
+    </article>
+
+    <article id="2026-04-07-0930">
+      <time datetime="2026-04-07T09:30:00">April 7, 2026 9:30am</time>
+      <p>Watching <a href="https://www.youtube.com/@FourKeysBookArts">bookbinding videos</a> has introduced me to a huge variety of tools I never knew existed. Which got me thinking about <a href="https://youtu.be/DqPd6MShV1o">this video essay from PhilosophyTube</a> that explains how tools become an extension of our bodies and make us transhuman. We find we need to move beyond our limited biology, so we create an object to accomplish our goal. Sometimes that object is just a means to create <em>another</em> tool-object. A  book, I've come to realize, is simply a tool for protecting text, and text is a tool for communication of ideas, which themselves are a sort of tool. And that ties to <a href="https://youtu.be/x69_tivrN0A">Hank Green's recent Vlog Brothers entry</a> on the natural-unnaturalness of human-made technology and how we invented tools to go to the moon simply because we couldn't stop wanting to go to the moon.</p>
+      <p>Tools are pretty neat.</p>
+    </article>
+
+    <article id="2026-04-06-0738">
+      <time datetime="2026-04-06T07:38:00">April 6, 2026 7:38am</time>
+      <p>Some words of wisdom: Don't trust anyone who is never willing to take an unpopular stance. Even if their opinion is morally repugnant, at least you know where they stand.</p>
+    </article>
+
+    <article id="2026-04-03-2014">
+      <time datetime="2026-04-03T20:14:00">April 3, 2026 8:14pm</time>
+      <p>Years ago, I listened to a podcast about the early internet and how the first online diary was created by a woman who, it later turned out, was autistic. (Of course with the enshittification of Google, I can't find her name to give proper credit.) When you think about this, it makes a lot of sense.</p>
+    </article>
+  
+    </div>
+
+  <!-- WORKSHOP -->  
+  <div class="page-content workshop-content" id="workshop-content">
+    <h2 class="section-header">Workshop</h2>
+    <p>work in progress; check back later</p>
+  </div>
+
+  <!-- CURRICULUM -->  
+  <div class="page-content curriculum-content" id="curriculum-content">
+    <h2 class="section-header">Curriculum</h2>
+    <div class="curriculum-scroll">
+        <p>Personal curriculums have become a huge trend, and for once I think people following a trend is good! I've always loved learning, so the idea of giving it a tiny bit more structure (TINY bit) is wonderful to me.</p>
+        <p>Since everyone does their curriculum differently, I figured I should explain my approach. First, and probably most unusually, I don't follow a timeline. I follow my interest that day. Yes, this means I jump around from subject to subject a lot, but I don't view that as a bad thing. I embrace rhizomatic thinking and like drawing connections in unexpected places. I even keep all my notes in the same notebook, not organized at all, so I might have a block of writing about cult tactics on the same page as my astrophysics notes.</p>
+        <p>I also keep my curriculum pretty simple, yet academically rigerous. I like taking actual university courses (many great schools offer some free online) to give my learning an outline. But I do remind myself the goal is not to become an expert. I only want to learn as much as my interest dictates. It's supposed to be fun.</p>
+        <p>Finally, I use subjective measurements of success. Often the "output" of my learning (besides a lot of notes) is something creative, like a zine or an essay or even a built object. This very website is the output of my course on web design.</p>
+        <p>Right now (April 10, 2026), I'm really into book arts, punk culture, and secular witchcraft.</p>
+    </div>  
+</div>
+
+  <!-- NOW -->  
+  <div class="page-content now-content multi-column" id="now-content">
+    <h2 class="section-header">Now</h2>
+    <p>Fall is here, and with it, a renewed motivation to commit to my studies. I'm starting a zettelkasten, which I may convert into a public digital garden in the future.</p>
+    <p><small>Last updated: September 22, 2026</small></p>
+  </div>
+
+  <!-- ABOUT -->  
+  <div class="page-content about-content" id="about-content">
+    <h2 class="section-header">About</h2>
+     <p>Call me Comet. (they/them)</p>
+     <p>Writer, autodidact, humanist, philosopher. This site is a collection of creative work and rhizomatic thinking.</p>
+  </div>
+
+  <!-- CONTACT -->  
+  <div class="page-content contact-content" id="contact-content">
+    <h2 class="section-header">Contact</h2>
+    <a id="contact-link" href="#">get in touch</a>
+  </div>
+
+  <!-- COLOPHON -->  
+  <div class="page-content colophon-definition-content">
+    <p><b>colophon</b> (noun) <i>col·​o·​phon</i> : an inscription at the end of a book or manuscript usually with facts about its production.</p>
+    <p><small>Definition from Merriam-Webster.com Dictionary</small></p>
+  </div>
+  
+  <div class="page-content colophon-content" id="colophon-content">
+    <h2 class="section-header">Colophon</h2>
+    <h3>Name</h3>
+      <p>Like a comet, my interests burn bright for a brief time before they fade into inky blackness, only to return once more on an orbiting path. That point when a comet reaches its shortest distance to the sun is called the perihelion.</p>
+     <h3>Design</h3> 
+      <p>I wanted to capture the idea of ephemera collected over eons by an entity observing the Earth and delighting in human culture. Of course, space-related items would feature heavily. I purposely rejected simple design and y2k nostalgia-bait, instead embracing my own style of eclectic maximalism to make a site that feels fully me.</p>
+    <h3>Technology</h3>
+      <p>This is the first website I've totally built myself since high school (class of 07!), so I kept it very simple on the technology side. I handcode directly on GitHub in the browser. Yep, even the blog entries. I use Claude Code to audit for accessibility. The site is hosted on GitHub Pages. The music player is Amplitude.js. My domain name registrar is Porkbun. I don't track analytics or use cookies, etc., and there's no comment section or guestbook. This is a personal space, not a platform, so I intentionally provide only an email address if you want to connect with me.</p>
+    <h3>Fonts</h3>
+      <ul>
+          <li>Bitcount</li>
+          <li>Kolker Brush</li>
+          <li>Caveat</li>
+          <li>Courier</li>
+      </ul>
+    <h3>Visual Elements</h3>
+      <ul>
+          <li>Canva Premium</li>
+          <li>Public Domain Images from NASA and PublicDomainReview.org</li>
+          <li>ansimuz.itch.io (space background)</li>
+      </ul>
+    <h3>Music</h3>
+        <p>"Beauty Flow", "Bleeping Demo", "Blippy Trance", "Cipher", "Cloud Dancer", "Delightful D", "Equatorial Complex", "Killing Time", "Laser Groove", "Limit 70", "Newer Wave", "Show Your Moves", "Voxel Revolution"
+        <br />Kevin MacLeod (incompetech.com)
+        <br />Licensed under Creative Commons: By Attribution 4.0
+        <br />http://creativecommons.org/licenses/by/4.0/</p>
+    <h3>Sound FX</h3>
+    <ul>
+      <li>paper flip 2.wav by gynation -- https://freesound.org/s/82378/ -- License: Creative Commons 0</li>
+      <li>paper by 1bob -- https://freesound.org/s/651514/ -- License: Creative Commons 0</li>
+      <li>Paper Page Flip by OnlyOz -- https://freesound.org/s/828802/ -- License: Creative Commons 0</li>
+      <li>Paper Handling 2.wav by Geoff-Bremner-Audio -- https://freesound.org/s/684078/ -- License: Creative Commons 0</li>
+      <li>Page Turn Free by AardsReal -- https://freesound.org/s/842183/ -- License: Creative Commons 0</li>
+      <li>Page flip.wav by cameronpride -- https://freesound.org/s/676674/ -- License: Creative Commons 0</li>
+      <li>Page Turn (1) by OwlStorm -- https://freesound.org/s/151220/ -- License: Creative Commons 0</li>
+      <li>wave4.wav by _bepis -- https://freesound.org/s/531908/ -- License: Attribution 4.0</li>
+      <li>pickup7.wav by _bepis -- https://freesound.org/s/531899/ -- License: Attribution 4.0</li>
+      <li>pickup3.wav by _bepis -- https://freesound.org/s/531896/ -- License: Attribution 4.0</li>
+      <li>pickup1.wav by _bepis -- https://freesound.org/s/531898/ -- License: Attribution 4.0</li>
+      <li>Book, Flipping Through Pages, A.wav by InspectorJ -- https://freesound.org/s/416179/ -- License: Attribution 4.0</li>
+      <li>crumple9.wav by _bepis -- https://freesound.org/s/531892/ -- License: Attribution 4.0</li>
+      <li>Page Turn - Please Turn Over (PTO) - paper_turn_over.wav by flag2 -- https://freesound.org/s/63318/ -- License: Attribution 4.0</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- Mobile Menu Button -->
+<button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<!-- Mobile Navigation -->
+<nav class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-titlebar">
+    <span>Navigation</span>
+    <button type="button" class="mobile-nav-close" onclick="closeMobileNav()" aria-label="Close navigation menu"><span aria-hidden="true">×</span></button>
+  </div>
+  <ul>
+    <li><a href="#blog-content" onclick="scrollToSection('blog-content'); return false;">Blog</a></li>
+    <li><a href="#now-content" onclick="scrollToSection('now-content'); return false;">Now</a></li>
+    <li><a href="#about-content" onclick="scrollToSection('about-content'); return false;">About</a></li>
+    <li><a href="#workshop-content" onclick="scrollToSection('workshop-content'); return false;">Workshop</a></li>
+    <li><a href="#curriculum-content" onclick="scrollToSection('curriculum-content'); return false;">Curriculum</a></li>
+    <li><a href="#contact-content" onclick="scrollToSection('contact-content'); return false;">Contact</a></li>
+    <li><a href="#colophon-content" onclick="scrollToSection('colophon-content'); return false;">Colophon</a></li>
+  </ul>
+</nav>
+
+</body>
+</html>

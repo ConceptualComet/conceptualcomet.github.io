@@ -1,0 +1,862 @@
+/* ==================== */
+/*    ACCESSIBILITY     */
+/* ==================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+ 
+  }
+  .space-object {
+    display: none;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-play-state: paused !important;
+}
+
+.reduce-motion .space-object {
+  display: none;
+}
+
+/* Screenreader */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Skip link — visible only on keyboard focus */
+.sr-only--focusable:focus,
+.sr-only--focusable:focus-visible {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: #000;
+  color: #fff;
+  font-size: 1rem;
+  z-index: 9999;
+}
+
+/* Focus-visible styles for star navigation buttons */
+.star-nav:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+/* Show star label on keyboard focus (mirrors hover behavior) */
+.star-nav:focus-visible .star-label {
+  opacity: 1;
+  border-right-color: #fff;
+  animation: typewriter var(--type-speed, 0.5s) steps(var(--char-count, 4)) forwards,
+             blink-caret 0.5s step-end infinite;
+}
+
+/* Focus-visible styles for mobile controls */
+.mobile-menu-btn:focus-visible,
+.mobile-nav-close:focus-visible {
+  outline: 2px solid #fc6a28;
+  outline-offset: 2px;
+}
+
+.mobile-nav ul li a:focus-visible {
+  outline: 2px solid #fc6a28;
+  outline-offset: 2px;
+}
+
+
+/* Animations */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: var(--label-width, 4ch); }
+}
+
+@keyframes blink-caret {
+  50% { border-right-color: transparent; }
+}
+
+@keyframes scroll {
+  from { background-position: 0 0; }
+  to { background-position: -2000px 0; }
+}
+
+@keyframes float {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-1050px); }
+}
+
+@keyframes rotate {
+  from { transform: translateX(100vw) rotate(0deg); }
+  to { transform: translateX(-1050px) rotate(360deg); }
+}
+
+@keyframes rotate-reverse {
+  from { transform: translateX(100vw) rotate(0deg); }
+  to { transform: translateX(-1050px) rotate(-360deg); }
+}
+
+@keyframes orbit {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(10px, -10px); }
+  50% { transform: translate(0, -20px); }
+  75% { transform: translate(-10px, -10px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes jitter-rotate {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-3px, 2px) rotate(-3deg); }
+}
+
+@keyframes pulse-size {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes jerky-rock {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(3deg); }
+}
+
+
+/* ==================== */
+/*   DESKTOP LAYOUT     */
+/* ==================== */
+
+/* Hide mobile-only stuff */
+@media (min-width: 769px) {
+  .mobile-menu-btn,
+  .mobile-nav,
+  .mobile-banner,
+  .now-content .section-header,
+  .about-content .section-header,
+  .contact-content .section-header {
+    display: none !important;
+  }
+
+ /* Let children position independently */
+  .content-container {
+    display: contents; 
+  }
+}
+
+/* General Body Properties */
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+ 
+
+/* Fonts */
+.kolker-brush-regular {
+  font-family: "Kolker Brush", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.bitcount-slant{
+  font-family: "Bitcount", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    "slnt" -8,
+    "CRSV" 0.5,
+    "ELSH" 0,
+    "ELXP" 0;
+}
+
+/* Music Player & Control Buttons */
+.music-player {
+  position: absolute;
+  z-index: 200;
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  transform: rotate(-90deg);
+  transform-origin: top left;
+}
+
+.player-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: "Bitcount", monospace;
+  font-size: 1rem;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.player-btn.struck {
+  text-decoration: line-through;
+}
+
+.player-btn:focus-visible {
+  outline: 2px solid #fc6a28;
+}
+
+/* Star Navigation */
+.star-nav {
+  position: absolute;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+  z-index: 50;
+  transition: filter 0.2s ease, transform 0.2s ease;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.star-nav:hover {
+  filter: brightness(1.4);
+  transform: scale(1.15);
+}
+
+.blog-star {
+   background-image: url(/img/blog-star.png);
+   width: 35px;
+   height: 34px;
+}
+
+.workshop-star {
+   background-image: url(/img/shrines-star.png);
+   width: 34px;
+   height: 34px;
+}
+
+.curriculum-star {
+    background-image: url(/img/curriculum-star.png);
+    width: 36px;
+    height: 33px;
+}
+
+.colophon-star {
+    background-image: url(/img/colophon-star.png);
+    width: 35px;
+    height: 33px;
+}
+
+.now-star {
+    background-image: url(/img/now-star.png);
+    width: 36px;
+    height: 36px;
+}
+
+.about-star {
+    background-image: url(/img/about-star.png);
+    width: 37px;
+    height: 34px;
+}
+
+.contact-star {
+    background-image: url(/img/links-star.png);
+    width: 36px;
+    height: 35px;
+}
+
+.reset-star {
+    background-image: url(/img/reset-star.png);
+    width: 36px;
+    height: 35px;
+}
+
+.star-label {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  margin-left: 8px;
+  font-family: "Bitcount", monospace; 
+  font-size: 1rem;
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  border-right: 2px solid transparent;
+}
+
+.star-nav:hover .star-label {
+  opacity: 1;
+  border-right-color: #fff;
+  animation: typewriter var(--type-speed, 0.5s) steps(var(--char-count, 4)) forwards,
+             blink-caret 0.5s step-end infinite;
+}
+
+.blog-star .star-label       { --char-count: 4;  --label-width: 4ch;  --type-speed: 0.3s; }
+.workshop-star .star-label    { --char-count: 8;  --label-width: 8ch;  --type-speed: 0.5s; }
+.curriculum-star .star-label { --char-count: 10; --label-width: 10ch; --type-speed: 0.7s; }
+.colophon-star .star-label   { --char-count: 8;  --label-width: 8ch;  --type-speed: 0.5s; }
+.now-star .star-label        { --char-count: 3;  --label-width: 3ch;  --type-speed: 0.2s; }
+.about-star .star-label      { --char-count: 5;  --label-width: 5ch;  --type-speed: 0.35s; }
+.contact-star .star-label      { --char-count: 7;  --label-width: 7ch;  --type-speed: 0.5s; }
+.reset-star .star-label      { --char-count: 5; --label-width: 5ch; --type-speed: 0.35s; }
+
+
+/* Background base container */
+.parallax-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  overflow: hidden;
+}
+
+/* Tiled background layers (nebula, stars) */
+.parallax-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.nebula {
+  background-image: url(/img/blue-back.png);
+  background-size: cover;
+  animation: scroll 300s linear infinite;
+}
+
+.stars {
+  background-image: url(/img/blue-stars.png);
+  background-size: cover;
+  animation: scroll 200s linear infinite;
+}
+
+/* Individual objects (planets, asteroids) */
+.space-object {
+  position: absolute;
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: float linear infinite;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.planet-big {
+  background-image: url(/img/prop-planet-big.png); 
+  width: 20vw; /* scales with viewport width */
+  height: 20vw;
+  min-width: 600px; 
+  max-width: 1000px; 
+}
+
+.planet-small {
+  background-image: url(/img/prop-planet-small.png); 
+  width: 8vw;
+  height: 8vw;
+  min-width: 60px;
+  max-width: 200px;
+}
+
+.asteroid-1 {
+  background-image: url(/img/asteroid-1.png); 
+  width: 6vw; 
+  height: 6vw;
+  min-width: 60px; 
+  max-width: 120px; 
+  animation: rotate linear infinite; 
+}
+
+.asteroid-2 {
+  background-image: url(/img/asteroid-2.png); 
+  width: 4vw;
+  height: 4vw;
+  min-width: 30px;
+  max-width: 90px;
+  animation: rotate linear infinite;
+}
+
+.asteroid-3 {
+  background-image: url(/img/asteroid-2.png); 
+  width: 2vw;
+  height: 2vw;
+  min-width: 30px;
+  max-width: 90px;
+  animation: rotate-reverse linear infinite;
+}
+
+/* Folder Layers */
+.page-layer{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.folder {
+  z-index: -1;
+  background-image: url(/img/folder.png);
+}
+
+.monitor-sticker {
+  z-index: 2;
+  background-image: url(/img/monitor.png);
+  animation: jitter-rotate 0.5s steps(2) infinite;
+  transform-origin: 30% 30%;
+}
+
+.scrap {
+  z-index: 4;
+  background-image: url(/img/scrap.png);
+}
+
+.curriculum {
+  z-index: 5;
+  background-image: url(/img/curriculum.png);
+}
+
+.busts {
+  z-index: 6;
+  background-image: url(/img/busts.png);
+}
+
+.workshop {
+  z-index: 7;
+  background-image: url(/img/shrines.png);
+}
+
+.bookpress {
+  z-index: 8;
+  background-image: url(/img/bookpress.png);
+  animation: jerky-rock 0.5s steps(2) infinite;
+  transform-origin: 70% 35%;
+  animation-play-state: paused;
+}
+
+.bookpress.animate {
+  animation-play-state: running;
+}
+
+.express-yourself {
+  z-index: 9;
+  background-image: url(/img/express-yourself.png);
+  animation: bob 3s ease-in-out infinite;
+   animation-play-state: paused;
+}
+
+.express-yourself.animate {
+  animation-play-state: running;
+}
+
+.bloghome {
+  z-index: 10;
+  background-image: url(/img/bloghome.png);
+}
+
+.perihelion {
+  z-index: 11;
+  background-image: url(/img/perihelion.png);
+}
+
+.gemini-patch {
+  z-index: 12;
+  background-image: url(/img/gemini-patch.png);
+}
+
+.splash {
+  z-index: 13;
+  background-image: url(/img/splash.png);
+}
+
+.astronaut-orbit {
+ z-index: 14; 
+ animation: orbit 8s ease-in-out infinite;
+}
+
+.astronaut-sticker {
+  z-index: 15;
+  background-image: url(/img/astronaut.png);
+  animation: bob 3s ease-in-out infinite;
+}
+
+.about {
+ z-index: 16;
+ background-image: url(/img/about.png);
+}
+
+.earthrise {
+ z-index: 17;
+ background-image: url(/img/earthrise.png);
+}
+
+.contact {
+ z-index: 18;
+ background-image: url(/img/links.png);
+}
+
+.now {
+ z-index: 19;
+ background-image: url(/img/now.png);
+}
+
+.sunita {
+ z-index: 20;
+ background-image: url(/img/Sunita.png);
+}
+
+.be-kind {
+ z-index: 21;
+ background-image: url(/img/be-kind.png);
+ animation: pulse-size 1s steps(3) infinite;
+ transform-origin: 35% 60%;
+}
+
+/* Content blocks */
+.page-content {
+  position: absolute;
+  overflow-y: auto;
+  padding: 1rem;
+  container-type: inline-size;
+  display: none;
+  z-index: 30;
+}
+
+.page-content h3 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-size: 1.3rem;
+}
+
+body {
+  font-family: "Caveat", sans-serif;
+  font-size: 1.2rem;
+}
+
+.page-content a {
+  color: #463F8F;
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.page-content a:hover {
+  border-bottom: 2px solid #463F8F;
+}
+
+.page-content a:active {
+  border-bottom: 2px solid #463F8F;
+}
+
+.section-header {
+    display: block;
+    font-family: "Kolker Brush", cursive;
+    font-size: 2.5rem;
+    margin: 0 0 0.25rem 0;
+    color: #000;
+ }
+
+.curriculum-content .section-header {
+  color: #fff;
+}
+
+.curriculum-content {
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.curriculum-scroll {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.workshop-content {
+  z-index: 7;
+}
+
+.about-content {
+  transform: rotate(3deg);
+}
+
+.now-content {
+  transform: rotate(-1deg);
+}
+
+.multi-column {
+  column-count: 2;
+  column-gap: 20px;
+  column-fill: auto;
+}
+
+.multi-column h2 {
+  column-span: none;
+}
+
+.contact-content {
+  transform: rotate(-13deg);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Kolker Brush", cursive;
+  font-size: 3rem;
+}
+
+.blog-content {
+   transform: rotate(3deg);
+}
+
+.blog-content article {
+  margin-bottom: 1.5rem;
+}
+
+.blog-content time {
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.blog-content p {
+  margin-top: 0.5rem;
+}
+
+.colophon-definition-content {
+  font-family: "Courier", monospace;
+  font-size: 0.875rem;
+}
+
+
+
+/* ==================== */
+/*     MOBILE LAYOUT    */
+/* ==================== */
+
+@media (max-width: 768px) {
+
+ /* Mobile banner */
+ .mobile-banner {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: #f5f0e6;
+    border-bottom: 1px solid #000;
+    padding: 8px 16px;
+    font-family: "Chicago", "Charcoal", "Geneva", sans-serif;
+    font-size: 0.75rem;
+    text-align: center;
+    color: #333;
+  }
+
+  /* Mobile menu button */
+  .mobile-menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 40px;
+    right: 16px;
+    z-index: 200;
+    width: 44px;
+    height: 44px;
+    background: #fff;
+    border: 1px solid #000;
+    box-shadow: 1px 1px 0 #000, 2px 2px 0 #000;
+    cursor: pointer;
+    padding: 8px;
+  }
+  
+  .mobile-menu-btn span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background: #000;
+    margin: 2px 0;
+  }
+  
+  /* Mobile nav - Mac OS style */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 94px;
+    right: 16px;
+    z-index: 150;
+    background: #ffffff;
+    border: 1px solid #000;
+    box-shadow: 1px 1px 0 #000, 2px 2px 0 #000;
+    font-family: "Chicago", "Charcoal", "Geneva", sans-serif;
+    font-size: 1rem;
+    min-width: 180px;
+  }
+  
+  .mobile-nav.open {
+    display: block;
+  }
+  
+  .mobile-nav-titlebar {
+    background: linear-gradient(180deg, #fff 0%, #fff 45%, #000 45%, #000 55%, #fff 55%, #fff 100%);
+    background-size: 100% 6px;
+    padding: 4px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000;
+  }
+  
+  .mobile-nav-titlebar span {
+    background: #fff;
+    padding: 0 6px;
+    font-weight: bold;
+  }
+  
+  .mobile-nav-titlebar button {
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border: 1px solid #000;
+    box-shadow: inset -1px -1px 0 #808080;
+    cursor: pointer;
+    padding: 0;
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+  
+  .mobile-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 6px 0;
+  }
+  
+  .mobile-nav ul li a {
+    display: block;
+    padding: 6px 20px;
+    color: #000;
+    text-decoration: none;
+  }
+  
+  .mobile-nav ul li a:hover,
+  .mobile-nav ul li a:active {
+    background: #000;
+    color: #fff;
+  }
+  
+  .mobile-nav hr {
+    border: none;
+    border-top: 1px dashed #808080;
+    margin: 6px 12px;
+  }
+
+ .mobile-nav-titlebar .mobile-nav-close {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.mobile-banner {
+  font-size: 0.875rem !important;
+}
+  
+  /* Body changes*/
+  body, html {
+    overflow: auto;
+  }
+  
+  body {
+    display: block;
+    min-height: auto;
+  }
+ 
+ /* Hide music player & control buttons */
+  .music-player {
+    display: none;
+  }
+ 
+  /* Hide all the layered folder stuff */
+  .page-layer,
+  .splash-NSFW,
+  .star-nav {
+    display: none !important;
+  }
+  
+  /* Simplify space background */
+  .space-object {
+    display: none;
+  }
+  
+  /* Content container for mobile */
+  .content-container {
+    display: block;
+    position: relative;
+    z-index: 10;
+    padding: 100px 20px 20px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  /* Restyle page-content for mobile */
+  .page-content {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+    z-index: auto !important;
+    
+    /* Paper card style */
+    background: #f5f0e6 !important;
+    background-image: url(/img/paper-texture.png);
+    border: 1px solid #d4c9b5;
+    border-radius: 25px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    margin-bottom: 24px;
+    padding: 20px !important;
+    
+    font-family: serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+  }
+  
+  /* Reset any specific content rotations */
+  .about-content,
+  .now-content,
+  .contact-content,
+  .blog-content,
+  .workshop-content {
+    transform: none !important;
+  }
+}
