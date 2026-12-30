@@ -84,7 +84,8 @@ function playRandom(sounds) {
   if (!sfxEnabled) return;
   const sound = sounds[Math.floor(Math.random() * sounds.length)];
   sound.currentTime = 0;
-  sound.play();
+  const p = sound.play();
+  if (p) p.catch(() => {});
 }
 
 // Reveal Layer Function
