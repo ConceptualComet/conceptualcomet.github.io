@@ -358,6 +358,7 @@ window.addEventListener('DOMContentLoaded', () => {
 Amplitude.init({
   continue_next: true,
   shuffle_on: true,
+  repeat: true,
   songs: [
     {
       name: "Beauty Flow",
@@ -433,17 +434,6 @@ Amplitude.init({
     }
   }
 });
-
-
-// Loop the full playlist by wrapping last track -> first track.
-const amplitudeAudio = Amplitude.getAudio();
-if (amplitudeAudio) {
-  amplitudeAudio.addEventListener('ended', () => {
-    const songs = Amplitude.getSongs();
-    if (!songs || !songs.length) return;
-    Amplitude.playSongAtIndex(0);
-  });
-}
 
 });
 
