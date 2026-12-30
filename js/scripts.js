@@ -88,8 +88,8 @@ function playRandom(sounds) {
 }
 
 // Reveal Layer Function
-function revealLayer(layerName) {
-  playRandom(revealSounds);
+function revealLayer(layerName, silent = false) {
+  if (!silent) playRandom(revealSounds);
   for (const [stackName, layers] of Object.entries(stacks)) {
     const layerIndex = layers.indexOf(layerName);
     if (layerIndex === -1) continue;
@@ -169,12 +169,9 @@ rightContentAreas.forEach(area => {
 // Reset journal function
 function resetJournal() {
   playRandom(resetSounds);
-  const wasAnimEnabled = animEnabled;
-  animEnabled = false;
-  revealLayer('earthrise');
-  revealLayer('sunita');
-  revealLayer('splash');
-  animEnabled = wasAnimEnabled;
+  revealLayer('earthrise', true);
+  revealLayer('sunita', true);
+  revealLayer('splash', true);
 }
 
 
