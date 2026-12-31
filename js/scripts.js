@@ -89,6 +89,13 @@ function playRandom(sounds) {
 }
 
 // Reveal Layer Function
+function announce(message) {
+  const region = document.getElementById('sr-status');
+  if (!region) return;
+  region.textContent = '';
+  setTimeout(() => { region.textContent = message; }, 50);
+}
+
 function revealLayer(layerName, silent = false) {
   if (!silent) playRandom(revealSounds);
   for (const [stackName, layers] of Object.entries(stacks)) {
@@ -165,6 +172,19 @@ rightContentAreas.forEach(area => {
       expressYourself.classList.remove('animate');
     }
   }
+
+  //Screen readers: mark which stars layers are open and say what just opened
+  const openLayers = [activeRight, activeLeftTop, activeLeftBottom];
+  document.querySelectorAll('.star-nav').forEach(star => {
+    const isOpen = openLayers.some(layer => star.classList.contains(layer + '-star'));
+    if (isOpen) star.setAttribute('aria-current', 'true');
+    else star.removeAttribute('aria-current');
+  });
+
+  if (!silent) {
+    const label = document.querySelector('.' + layerName + '-star .starlabel');
+    if (label) announce(label.textContent.trim() + ' section opened');
+  }
 }
 
 // Reset journal function
@@ -173,6 +193,7 @@ function resetJournal() {
   revealLayer('earthrise', true);
   revealLayer('sunita', true);
   revealLayer('splash', true);
+  announce('Back to the home view');
 }
 
 
@@ -338,11 +359,8 @@ window.addEventListener('DOMContentLoaded', () => {
   const user = 'comet';
   const domain = 'conceptualcomet.space';
   const link = document.getElementById('contact-link');
-  if (link) {
-    link.addEventListener('click', function () {
-      window.location.href = 'mai' + 'lto:' + user + '@' + domain;
-    });
-  }
+  if (link) link.href = 'mai' + 'lto:' + user + '@' + domain;
+
   
 // Load elements with splash on top
   positionElements();
